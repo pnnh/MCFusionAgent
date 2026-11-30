@@ -1,0 +1,147 @@
+package pnnh.mcfusionagent.bridge;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.Executors;
+import java.util.function.Supplier;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+
+import pnnh.mcfusionagent.bridge.mcp.McpHttpHandler;
+import pnnh.mcfusionagent.rpc.ErrorCodes;
+import pnnh.mcfusionagent.rpc.RpcRequest;
+import pnnh.mcfusionagent.rpc.RpcResponse;
+import pnnh.mcfusionagent.rpc.RpcRouter;
+
+/**
+ * JDK {@link HttpServer} exposing health, JSON-RPC, and minimal MCP.
+ */
+public final class HttpApiServer {
+    private static final Logger LOGGER = LoggerFactory.getLogger(HttpApiServer.class);
+
+    private final BridgeConfig config;
+    private final String token;
+    private final String modId;
+    private final String modVersion;
+    private final RpcRouter router;
+    private final Supplier<String> sideSupplier;
+    private final McpHttpHandler mcpHandler;
+
+    private HttpServer server;
+
+    public HttpApiServer(
+            BridgeConfig config,
+            String token,
+            String modId,
+            String modVersion,
+            RpcRouter router,
+            Supplier<String> sideSupplier) {
+        this.config = config;
+        this.token = token;
+        this.modId = modId;
+        this.modVersion = modVersion;
+        this.router = router;
+        this.sideSupplier = sideSupplier;
+        this.mcpHandler = new McpHttpHandler(token, modId, modVersion, this::capabilitiesPayload, sideSupplier);
+    }
+
+    public synchronized void start() throws IOException {
+        if (server != null) {
+            return;
+        }
+        config.validateLoopbackOnly();
+        InetSocketAddress address = new InetSocketAddress(config.bindAddress(), config.port());
+        HttpServer http = HttpServer.create(address, 0);
+        http.createContext(BridgeConfig.HEALTH_PATH, this::handleHealth);
+        http.createContext(BridgeConfig.RPC_PATH, this::handleRpc);
+        http.createContext(BridgeConfig.MCP_PATH, mcpHandler::handle);
+        http.setExecutor(Executors.newCachedThreadPool(r -> {
+            Thread t = new Thread(r, "mcfusionagent-http");
+            t.setDaemon(true);
+            return t;
+        }));
+        http.start();
+        this.server = http;
+        LOGGER.info("MCFusionAgent HTTP bridge listening on {}", config.baseUrl());
+    }
+
+    public synchronized void stop() {
+        if (server == null) {
+            return;
+        }
+        server.stop(0);
+        server = null;
+        LOGGER.info("MCFusionAgent HTTP bridge stopped");
+    }
+
+    public boolean isRunning() {
+        return server != null;
+    }
+
+    private void handleHealth(HttpExchange exchange) throws IOException {
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())) {
+            exchange.sendResponseHeaders(405, -1);
+            exchange.close();
+            return;
+        }
+        JsonObject body = new JsonObject();
+        body.addProperty("ok", true);
+        body.addProperty("modId", modId);
+        body.addProperty("modVersion", modVersion);
+        writeJson(exchange, 200, body.toString());
+    }
+
+    private void handleRpc(HttpExchange exchange) throws IOException {
+        if (!"POST".equalsIgnoreCase(exchange.getRequestMethod())) {
+            exchange.sendResponseHeaders(405, -1);
+            exchange.close();
+            return;
+        }
+        if (!AuthFilter.isAuthorized(exchange.getRequestHeaders().getFirst("Authorization"), token)) {
+            writeJson(exchange, 401, RpcResponse.error(null, ErrorCodes.UNAUTHORIZED,
+                    "invalid or missing bearer token").toString());
+            return;
+        }
+        JsonObject requestJson;
+        try (InputStreamReader reader = new InputStreamReader(exchange.getRequestBody(), StandardCharsets.UTF_8)) {
+            requestJson = JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (Exception e) {
+            writeJson(exchange, 400, RpcResponse.error(null, ErrorCodes.INVALID_REQUEST,
+                    "invalid JSON body").toString());
+            return;
+        }
+        RpcRequest request;
+        try {
+            request = RpcRequest.fromJson(requestJson);
+        } catch (IllegalArgumentException e) {
+            writeJson(exchange, 400, RpcResponse.error(null, ErrorCodes.INVALID_REQUEST,
+                    e.getMessage()).toString());
+            return;
+        }
+        JsonObject response = router.dispatch(request);
+        writeJson(exchange, 200, response.toString());
+    }
+
+    private JsonObject capabilitiesPayload() {
+        return pnnh.mcfusionagent.rpc.CapabilitiesHandler.buildLive(
+                modId, modVersion, sideSupplier.get(), isRunning(), config);
+    }
+
+    public static void writeJson(HttpExchange exchange, int status, String json) throws IOException {
+        byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
+        exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
+        exchange.sendResponseHeaders(status, bytes.length);
+        try (OutputStream os = exchange.getResponseBody()) {
+            os.write(bytes);
+        }
+    }
+}

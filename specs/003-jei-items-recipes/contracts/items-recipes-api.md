@@ -1,0 +1,15 @@
+# Contract: Items & Recipes
+
+## `fusion.items.list`
+params: `query?`, `namespace?`, `tag?`, `page?` (0-based default 0), `pageSize?` (default 64, max 256)
+
+## `fusion.items.get`
+params: `item` (registry id)
+
+## `fusion.recipes.listForResult`
+params: `item`
+
+## `fusion.recipes.get`
+params: `item` (产出物品，用于重找), `recipeId`
+
+错误：`JEI_UNAVAILABLE` / `JEI_NOT_READY` / `ITEM_NOT_FOUND` / `RECIPE_NOT_FOUND`

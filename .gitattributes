@@ -1,0 +1,10 @@
+# Disable autocrlf on generated files, they always generate with LF
+src/generated/**/.cache/* text eol=lf
+src/generated/**/*.json text eol=lf
+gradlew text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf

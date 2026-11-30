@@ -1,0 +1,45 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+# HTTP/MCP bridge must agree on both sides when syncing capabilities.
+displayTest="MATCH_VERSION"
+description='''
+Expose Minecraft item / recipe / complexity queries over plain HTTP and MCP
+from inside the game. JEI and Complexity Analyzer are optional; without them
+the corresponding APIs return error codes.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# Optional: item list / output recipes / tags. Without JEI those calls return error codes.
+[[dependencies.${mod_id}]]
+    modId="jei"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="CLIENT"
+
+# Optional: complexity score + tier. Without CA those calls return error codes.
+[[dependencies.${mod_id}]]
+    modId="complexityanalyzer"
+    type="optional"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"
