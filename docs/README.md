@@ -10,3 +10,5 @@
 | [mcpfabric-coexistence.md](./mcpfabric-coexistence.md) | 与 MCPFabric 独立共存 |
 
 功能级 quickstart 仍在 `specs/00x-*/quickstart.md`。
+
+示例应用：[examples/vssshop](../examples/vssshop/)（JEI/CA → ViScriptShop `.shop` 导出）。

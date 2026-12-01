@@ -47,3 +47,10 @@ repo/
 .gradle-dist/
 gradle/wrapper/*.zip
 .tmp-*/
+
+### ViScriptShop example ###
+examples/vssshop/.venv/
+examples/vssshop/out/
+examples/vssshop/data/*.decoded.json
+examples/vssshop/data/new.shop.decoded.json
+

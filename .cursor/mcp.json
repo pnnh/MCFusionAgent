@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mcfusionagent": {
+      "url": "http://127.0.0.1:25610/mcp",
+      "headers": {
+        "Authorization": "Bearer ${env:MCFUSION_TOKEN}"
+      }
+    }
+  }
+}

@@ -110,6 +110,19 @@ dependencies {
     if (findProperty('noCa') == null) {
         localRuntime "maven.modrinth:complexity-analyzer:0.9.6-alpha-1.21.1"
     }
+
+    // ViScriptShop + LDLib for validating exported .shop files in runClient (not published).
+    // Disable with: ./gradlew runClient -PnoVss
+    if (findProperty('noVss') == null) {
+        localRuntime "maven.modrinth:ldlib:mc1.21.1-2.2.48-neoforge"
+        localRuntime "maven.modrinth:viscriptshop:1.2.5"
+    }
+
+    // Lightman's Currency optional for ATM / coin item presence while testing shops.
+    // Disable with: ./gradlew runClient -PnoLc
+    if (findProperty('noLc') == null) {
+        localRuntime "maven.modrinth:lightmans-currency:1.21-2.3.0.6"
+    }
 }
 
 tasks.named("test") {
