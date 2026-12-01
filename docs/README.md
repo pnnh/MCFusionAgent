@@ -11,4 +11,4 @@
 
 功能级 quickstart 仍在 `specs/00x-*/quickstart.md`。
 
-示例应用：[examples/vssshop](../examples/vssshop/)（JEI/CA → ViScriptShop `.shop` 导出）。
+ViScriptShop 导出工具已迁至姊妹仓库 **MCShopEditor**（默认路径 `../MCShopEditor`）：JEI/CA → `.shop`。
