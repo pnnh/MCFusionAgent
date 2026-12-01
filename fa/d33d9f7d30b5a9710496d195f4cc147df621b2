@@ -1,0 +1,26 @@
+docs/README.md
+  s_81dae882010238::t_e80494d058dae5 14
+.gitattributes
+  s_81dae882010238::t_c315bba4e9cbdb 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fad33d9f7d30b5a9710496d195f4cc147df621b2",
+  "prompts": {},
+  "humans": {
+    "h_6465a203f88bd5": {
+      "author": "larry <xspanni@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_81dae882010238": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "da684e9f-be0d-4310-8ec7-85e3e743c0ed",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
