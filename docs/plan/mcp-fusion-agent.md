@@ -1,6 +1,6 @@
 # MCFusionAgent — 可行性与架构计划（v0.4）
 
-> 状态：**P0–P4 完成**（`001` 桥接 + `002` CA + `003` JEI + `004` alpha 文档）。用户文档见 [`docs/README.md`](../README.md)。
+> 状态：**P0–P4 完成**；**005 物品图标懒缓存**进行中/已交付（`specs/005-item-icon-cache`）。用户文档见 [`docs/README.md`](../README.md)。
 >
 > 参考项目：`../MCFloatingBackpack`（NeoForge 1.21.1 / MDG）
 > 目标环境：Minecraft **1.21.1** + NeoForge **`21.1.251+`**

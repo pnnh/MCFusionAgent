@@ -2,6 +2,7 @@ package pnnh.mcfusionagent.query;
 
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Supplier;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -13,6 +14,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.ModList;
 
+import pnnh.mcfusionagent.bridge.BridgeLifecycle;
+import pnnh.mcfusionagent.icon.IconService;
+
 /**
  * Item JSON helpers and list filtering/paging (pure where possible).
  */
@@ -20,7 +24,17 @@ public final class ItemDtos {
     public static final int DEFAULT_PAGE_SIZE = ItemPaging.DEFAULT_PAGE_SIZE;
     public static final int MAX_PAGE_SIZE = ItemPaging.MAX_PAGE_SIZE;
 
+    private static volatile Supplier<String> iconBaseUrlSupplier = () -> {
+        var cfg = BridgeLifecycle.config();
+        return cfg == null ? null : cfg.baseUrl();
+    };
+
     private ItemDtos() {}
+
+    /** Unit tests: override bridge base URL used for iconUrl. */
+    public static void setIconBaseUrlSupplierForTest(Supplier<String> supplier) {
+        iconBaseUrlSupplier = supplier == null ? () -> null : supplier;
+    }
 
     public static String itemId(ItemStack stack) {
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
@@ -34,6 +48,7 @@ public final class ItemDtos {
         o.addProperty("id", id);
         o.addProperty("displayName", stack.getHoverName().getString());
         o.addProperty("modId", key == null ? "minecraft" : key.getNamespace());
+        IconService.iconUrl(iconBaseUrlSupplier.get(), id).ifPresent(url -> o.addProperty("iconUrl", url));
         return o;
     }
 

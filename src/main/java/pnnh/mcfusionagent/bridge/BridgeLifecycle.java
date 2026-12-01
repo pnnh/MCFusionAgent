@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import com.google.gson.JsonObject;
 
+import pnnh.mcfusionagent.icon.IconService;
 import pnnh.mcfusionagent.rpc.CapabilitiesHandler;
 import pnnh.mcfusionagent.rpc.CostHandlers;
 import pnnh.mcfusionagent.rpc.ItemHandlers;
@@ -75,7 +76,8 @@ public final class BridgeLifecycle {
                     base.port(),
                     true,
                     path,
-                    base.configuredAuthToken());
+                    base.configuredAuthToken(),
+                    base.icons());
         }
     }
 
@@ -143,6 +145,7 @@ public final class BridgeLifecycle {
                         newToken);
             }
 
+            IconService.configure(resolved.icons(), null);
             HttpApiServer http = new HttpApiServer(cfg, newToken, modId, modVersion, ROUTER, sideSupplier);
             try {
                 http.start();
@@ -201,6 +204,7 @@ public final class BridgeLifecycle {
             token = null;
             config = null;
             settings = null;
+            IconService.shutdown();
             state = State.STOPPED;
         }
     }
@@ -251,7 +255,8 @@ public final class BridgeLifecycle {
                 port,
                 base.writeDiscoveryFile(),
                 base.discoveryFile(),
-                base.configuredAuthToken());
+                base.configuredAuthToken(),
+                base.icons());
     }
 
     private static void ensureHandlers() {

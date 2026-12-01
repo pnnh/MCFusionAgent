@@ -6,6 +6,7 @@ import pnnh.mcfusionagent.bridge.BridgeConfig;
 import pnnh.mcfusionagent.compat.ModPresence;
 import pnnh.mcfusionagent.compat.complexity.ComplexityAccess;
 import pnnh.mcfusionagent.compat.jei.JeiFacade;
+import pnnh.mcfusionagent.icon.IconService;
 
 /**
  * Builds the {@code fusion.capabilities} / {@code fusion_get_status} payload.
@@ -27,6 +28,34 @@ public final class CapabilitiesHandler {
             boolean caPresent,
             boolean caReady,
             boolean mcpfabricPresent) {
+        return build(
+                modId,
+                modVersion,
+                side,
+                listening,
+                config,
+                jeiPresent,
+                jeiReady,
+                caPresent,
+                caReady,
+                mcpfabricPresent,
+                false,
+                ErrorCodes.JEI_UNAVAILABLE);
+    }
+
+    public static JsonObject build(
+            String modId,
+            String modVersion,
+            String side,
+            boolean listening,
+            BridgeConfig config,
+            boolean jeiPresent,
+            boolean jeiReady,
+            boolean caPresent,
+            boolean caReady,
+            boolean mcpfabricPresent,
+            boolean iconsAvailable,
+            String iconsError) {
         JsonObject bridge = new JsonObject();
         bridge.addProperty("listening", listening);
         bridge.addProperty("port", config.port());
@@ -42,6 +71,7 @@ public final class CapabilitiesHandler {
         tools.add("items", jeiTool(jeiPresent, jeiReady));
         tools.add("recipes", jeiTool(jeiPresent, jeiReady));
         tools.add("cost", costTool(caPresent, caReady));
+        tools.add("icons", iconsAvailable ? tool(true, null) : tool(false, iconsError));
 
         JsonObject result = new JsonObject();
         result.addProperty("modId", modId);
@@ -63,6 +93,10 @@ public final class CapabilitiesHandler {
         boolean jeiReady = JeiFacade.isRuntimeReady();
         boolean caPresent = ModPresence.complexityAnalyzer();
         boolean caReady = caPresent && ComplexityAccess.isReady();
+        boolean iconsAvailable = IconService.isAvailable();
+        String iconsError = !IconService.settings().enabled()
+                ? ErrorCodes.NOT_IMPLEMENTED
+                : ErrorCodes.JEI_UNAVAILABLE;
         return build(
                 modId,
                 modVersion,
@@ -73,7 +107,9 @@ public final class CapabilitiesHandler {
                 jeiReady,
                 caPresent,
                 caReady,
-                ModPresence.mcpfabric());
+                ModPresence.mcpfabric(),
+                iconsAvailable,
+                iconsError);
     }
 
     private static JsonObject jeiTool(boolean present, boolean ready) {

@@ -50,5 +50,6 @@ class CapabilitiesHandlerTest {
         assertTrue(result.getAsJsonObject("tools").getAsJsonObject("items").get("available").getAsBoolean());
         assertTrue(result.getAsJsonObject("tools").getAsJsonObject("recipes").get("available").getAsBoolean());
         assertTrue(result.getAsJsonObject("tools").getAsJsonObject("cost").get("available").getAsBoolean());
+        assertTrue(result.getAsJsonObject("tools").has("icons"));
     }
 }

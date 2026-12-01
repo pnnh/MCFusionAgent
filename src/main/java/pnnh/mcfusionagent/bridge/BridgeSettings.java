@@ -2,6 +2,8 @@ package pnnh.mcfusionagent.bridge;
 
 import java.nio.file.Path;
 
+import pnnh.mcfusionagent.icon.IconCacheSettings;
+
 /**
  * Resolved bridge settings for one process side (client or dedicated server).
  */
@@ -11,7 +13,19 @@ public record BridgeSettings(
         int port,
         boolean writeDiscoveryFile,
         Path discoveryFile,
-        String configuredAuthToken) {
+        String configuredAuthToken,
+        IconCacheSettings icons) {
+
+    public BridgeSettings(
+            boolean enabled,
+            String bindAddress,
+            int port,
+            boolean writeDiscoveryFile,
+            Path discoveryFile,
+            String configuredAuthToken) {
+        this(enabled, bindAddress, port, writeDiscoveryFile, discoveryFile, configuredAuthToken,
+                IconCacheSettings.defaults());
+    }
 
     public static BridgeSettings defaultsForClient() {
         return new BridgeSettings(
@@ -20,7 +34,8 @@ public record BridgeSettings(
                 BridgeConfig.DEFAULT_CLIENT_PORT,
                 false,
                 DiscoveryFile.defaultClientPath(),
-                "");
+                "",
+                IconCacheSettings.defaults());
     }
 
     public static BridgeSettings defaultsForServer() {
@@ -30,7 +45,8 @@ public record BridgeSettings(
                 BridgeConfig.DEFAULT_SERVER_PORT,
                 false,
                 DiscoveryFile.defaultServerPath(),
-                "");
+                "",
+                IconCacheSettings.defaults());
     }
 
     public BridgeConfig toBridgeConfig() {

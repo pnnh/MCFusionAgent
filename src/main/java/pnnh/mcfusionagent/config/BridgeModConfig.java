@@ -5,6 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import pnnh.mcfusionagent.bridge.BridgeConfig;
 import pnnh.mcfusionagent.bridge.BridgeSettings;
 import pnnh.mcfusionagent.bridge.DiscoveryFile;
+import pnnh.mcfusionagent.icon.IconCacheSettings;
 
 /**
  * NeoForge client / server configs for the HTTP bridge.
@@ -49,6 +50,10 @@ public final class BridgeModConfig {
         private final ModConfigSpec.BooleanValue writeDiscoveryFile;
         private final ModConfigSpec.ConfigValue<String> discoveryFile;
         private final ModConfigSpec.ConfigValue<String> authToken;
+        private final ModConfigSpec.BooleanValue iconsEnabled;
+        private final ModConfigSpec.IntValue iconsMaxFiles;
+        private final ModConfigSpec.LongValue iconsMaxBytes;
+        private final ModConfigSpec.IntValue iconsSizePx;
 
         private Side(
                 ModConfigSpec.BooleanValue enabled,
@@ -56,13 +61,21 @@ public final class BridgeModConfig {
                 ModConfigSpec.ConfigValue<String> bind,
                 ModConfigSpec.BooleanValue writeDiscoveryFile,
                 ModConfigSpec.ConfigValue<String> discoveryFile,
-                ModConfigSpec.ConfigValue<String> authToken) {
+                ModConfigSpec.ConfigValue<String> authToken,
+                ModConfigSpec.BooleanValue iconsEnabled,
+                ModConfigSpec.IntValue iconsMaxFiles,
+                ModConfigSpec.LongValue iconsMaxBytes,
+                ModConfigSpec.IntValue iconsSizePx) {
             this.enabled = enabled;
             this.port = port;
             this.bind = bind;
             this.writeDiscoveryFile = writeDiscoveryFile;
             this.discoveryFile = discoveryFile;
             this.authToken = authToken;
+            this.iconsEnabled = iconsEnabled;
+            this.iconsMaxFiles = iconsMaxFiles;
+            this.iconsMaxBytes = iconsMaxBytes;
+            this.iconsSizePx = iconsSizePx;
         }
 
         static Side define(ModConfigSpec.Builder builder, int defaultPort, String defaultDiscoveryHint) {
@@ -104,22 +117,55 @@ public final class BridgeModConfig {
 
             ModConfigSpec.ConfigValue<String> authToken = builder
                     .comment(
-                            "Bearer token for /rpc and /mcp. Leave empty to generate a random token each launch",
+                            "Bearer token for /rpc, /mcp, and /iconscache. Leave empty to generate a random token each launch",
                             "(printed once at INFO in latest.log). Set a fixed value for scripts that cannot read logs.")
                     .define("authToken", "");
 
+            builder.push("icons");
+            ModConfigSpec.BooleanValue iconsEnabled = builder
+                    .comment(
+                            "Serve lazy PNG item icons at GET /iconscache/... and include iconUrl on items.list/get.",
+                            "Rendering requires the client process (OpenGL). Dedicated server will report icons unavailable.")
+                    .define("enabled", true);
+            ModConfigSpec.IntValue iconsMaxFiles = builder
+                    .comment("Max cached PNG files (LRU).")
+                    .defineInRange("maxFiles", IconCacheSettings.DEFAULT_MAX_FILES, 1, 100_000);
+            ModConfigSpec.LongValue iconsMaxBytes = builder
+                    .comment("Max total cache size in bytes (LRU). Default 128 MiB.")
+                    .defineInRange("maxBytes", IconCacheSettings.DEFAULT_MAX_BYTES, 1024L, 8L * 1024 * 1024 * 1024);
+            ModConfigSpec.IntValue iconsSizePx = builder
+                    .comment("Rendered icon edge length in pixels (16–256).")
+                    .defineInRange("sizePx", IconCacheSettings.DEFAULT_SIZE_PX, 16, 256);
             builder.pop();
-            return new Side(enabled, port, bind, writeDiscovery, discoveryFile, authToken);
+
+            builder.pop();
+            return new Side(
+                    enabled,
+                    port,
+                    bind,
+                    writeDiscovery,
+                    discoveryFile,
+                    authToken,
+                    iconsEnabled,
+                    iconsMaxFiles,
+                    iconsMaxBytes,
+                    iconsSizePx);
         }
 
         public BridgeSettings resolve() {
+            IconCacheSettings icons = new IconCacheSettings(
+                    iconsEnabled.get(),
+                    iconsMaxFiles.get(),
+                    iconsMaxBytes.get(),
+                    iconsSizePx.get());
             return new BridgeSettings(
                     enabled.get(),
                     bind.get(),
                     port.get(),
                     writeDiscoveryFile.get(),
                     DiscoveryFile.expandPath(discoveryFile.get()),
-                    authToken.get());
+                    authToken.get(),
+                    icons.normalized());
         }
     }
 }

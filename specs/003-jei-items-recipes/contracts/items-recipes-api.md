@@ -3,8 +3,14 @@
 ## `fusion.items.list`
 params: `query?`, `namespace?`, `tag?`, `page?` (0-based default 0), `pageSize?` (default 64, max 256)
 
+Each item includes `id`, `displayName`, `modId`, and when icons enabled: `iconUrl`.
+
 ## `fusion.items.get`
 params: `item` (registry id)
+
+Detail adds `modName`, `tags`, `creativeTabs`, and `iconUrl` when icons enabled.
+
+Icons: see [005 icon-api](../../005-item-icon-cache/contracts/icon-api.md).
 
 ## `fusion.recipes.listForResult`
 params: `item`

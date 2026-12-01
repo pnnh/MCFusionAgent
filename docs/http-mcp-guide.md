@@ -23,13 +23,17 @@ MCFusionAgent 在游戏进程内监听 **本机回环**，同时提供普通 HTT
 | `writeDiscoveryFile` | `false` | 可选写发现 JSON；默认关 |
 | `discoveryFile` | 侧分路径 | 如 `~/.mcfusionagent/bridge-client.json` |
 | `authToken` | 空 | 空=每次启动随机并在 `latest.log` INFO 打印；建议脚本写入固定值 |
+| `icons.enabled` | `true` | 懒生成物品 PNG（`GET /iconscache/...`）并在 list/get 填 `iconUrl` |
+| `icons.maxFiles` | `2000` | 缓存文件数上限（LRU） |
+| `icons.maxBytes` | `134217728` | 缓存总字节上限（默认 128 MiB） |
+| `icons.sizePx` | `64` | 渲染边长（16–256） |
 
 紧急覆盖（测试）：`-Dmcfusionagent.bridge.port=...` / `-Dmcfusionagent.bridge.bind=...`。
 
 ## 鉴权
 
-受保护路径：`POST /rpc`、`POST /mcp`。  
-Header：`Authorization: Bearer <token>`（亦支持部分实现下的 `?token=`，以代码为准）。
+受保护路径：`POST /rpc`、`POST /mcp`、`GET /iconscache/...`。  
+Header：`Authorization: Bearer <token>`；`/mcp` 与 `/iconscache` 另支持 `?token=`（便于 `<img src>`）。
 
 `GET /health` **不需要** token。
 
@@ -42,14 +46,19 @@ Header：`Authorization: Bearer <token>`（亦支持部分实现下的 `?token=`
 | GET | `/health` | 存活 |
 | POST | `/rpc` | JSON：`{ "method", "params", "id" }` |
 | POST | `/mcp` | MCP：`initialize` / `tools/list` / `tools/call` / `ping` |
+| GET | `/iconscache/{namespace}/{path}.png` | 物品图标 PNG（懒缓存；需**客户端**桥） |
+
+`fusion.items.list` / `get` 在图标启用时返回 `iconUrl`，例如  
+`http://127.0.0.1:25610/iconscache/minecraft/diamond.png`。  
+首次 GET 在主线程渲染并写入 `{gameDir}/mcfusionagent/icon-cache/`；之后读盘。专用服进程无 GL，`tools.icons.available=false`。
 
 ### RPC 方法（节选）
 
 | method | 说明 |
 |--------|------|
-| `fusion.capabilities` | 能力矩阵 |
+| `fusion.capabilities` | 能力矩阵（含 `tools.icons`） |
 | `fusion.cost.status` / `fusion.cost.get` | CA 成本（需 CA） |
-| `fusion.items.list` / `fusion.items.get` | JEI 物品（需客户端 JEI） |
+| `fusion.items.list` / `fusion.items.get` | JEI 物品（需客户端 JEI；可含 `iconUrl`） |
 | `fusion.recipes.listForResult` / `fusion.recipes.get` | 产出配方（需 JEI） |
 
 ### MCP 工具名

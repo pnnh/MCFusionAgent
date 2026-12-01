@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
+import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Optional;
 import java.util.concurrent.Executors;
 import java.util.function.Supplier;
 
@@ -17,7 +19,10 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
 import pnnh.mcfusionagent.bridge.mcp.McpHttpHandler;
+import pnnh.mcfusionagent.icon.IconPaths;
+import pnnh.mcfusionagent.icon.IconService;
 import pnnh.mcfusionagent.rpc.ErrorCodes;
+import pnnh.mcfusionagent.rpc.RpcException;
 import pnnh.mcfusionagent.rpc.RpcRequest;
 import pnnh.mcfusionagent.rpc.RpcResponse;
 import pnnh.mcfusionagent.rpc.RpcRouter;
@@ -64,6 +69,7 @@ public final class HttpApiServer {
         http.createContext(BridgeConfig.HEALTH_PATH, this::handleHealth);
         http.createContext(BridgeConfig.RPC_PATH, this::handleRpc);
         http.createContext(BridgeConfig.MCP_PATH, mcpHandler::handle);
+        http.createContext(BridgeConfig.ICON_CACHE_PATH, this::handleIconCache);
         http.setExecutor(Executors.newCachedThreadPool(r -> {
             Thread t = new Thread(r, "mcfusionagent-http");
             t.setDaemon(true);
@@ -131,9 +137,74 @@ public final class HttpApiServer {
         writeJson(exchange, 200, response.toString());
     }
 
+    private void handleIconCache(HttpExchange exchange) throws IOException {
+        if (!"GET".equalsIgnoreCase(exchange.getRequestMethod())
+                && !"HEAD".equalsIgnoreCase(exchange.getRequestMethod())) {
+            exchange.sendResponseHeaders(405, -1);
+            exchange.close();
+            return;
+        }
+        String queryToken = queryParam(exchange.getRequestURI().getRawQuery(), "token");
+        if (!AuthFilter.isAuthorizedHeaderOrQuery(
+                exchange.getRequestHeaders().getFirst("Authorization"), queryToken, token)) {
+            writeJson(exchange, 401, RpcResponse.error(null, ErrorCodes.UNAUTHORIZED,
+                    "invalid or missing bearer token").toString());
+            return;
+        }
+
+        Optional<String> itemId = IconPaths.itemIdFromRequestPath(exchange.getRequestURI().getPath());
+        if (itemId.isEmpty()) {
+            writeJson(exchange, 404, RpcResponse.error(null, ErrorCodes.ITEM_NOT_FOUND,
+                    "invalid icon path").toString());
+            return;
+        }
+
+        try {
+            byte[] png = IconService.getPng(itemId.get());
+            exchange.getResponseHeaders().set("Content-Type", "image/png");
+            exchange.getResponseHeaders().set("Cache-Control", "public, max-age=86400");
+            if ("HEAD".equalsIgnoreCase(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(200, -1);
+                exchange.close();
+                return;
+            }
+            exchange.sendResponseHeaders(200, png.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(png);
+            }
+        } catch (RpcException e) {
+            int status = switch (e.code()) {
+                case ErrorCodes.UNAUTHORIZED -> 401;
+                case ErrorCodes.ITEM_NOT_FOUND -> 404;
+                case ErrorCodes.JEI_UNAVAILABLE, ErrorCodes.JEI_NOT_READY, ErrorCodes.NOT_IMPLEMENTED -> 503;
+                default -> 500;
+            };
+            writeJson(exchange, status, RpcResponse.error(null, e.code(), e.getMessage()).toString());
+        } catch (Exception e) {
+            LOGGER.warn("icon serve failed for {}: {}", itemId.get(), e.toString());
+            writeJson(exchange, 500, RpcResponse.error(null, ErrorCodes.INTERNAL,
+                    e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage()).toString());
+        }
+    }
+
     private JsonObject capabilitiesPayload() {
         return pnnh.mcfusionagent.rpc.CapabilitiesHandler.buildLive(
                 modId, modVersion, sideSupplier.get(), isRunning(), config);
+    }
+
+    static String queryParam(String rawQuery, String name) {
+        if (rawQuery == null || rawQuery.isBlank() || name == null) {
+            return null;
+        }
+        for (String part : rawQuery.split("&")) {
+            int eq = part.indexOf('=');
+            String key = eq < 0 ? part : part.substring(0, eq);
+            String val = eq < 0 ? "" : part.substring(eq + 1);
+            if (name.equals(URLDecoder.decode(key, StandardCharsets.UTF_8))) {
+                return URLDecoder.decode(val, StandardCharsets.UTF_8);
+            }
+        }
+        return null;
     }
 
     public static void writeJson(HttpExchange exchange, int status, String json) throws IOException {

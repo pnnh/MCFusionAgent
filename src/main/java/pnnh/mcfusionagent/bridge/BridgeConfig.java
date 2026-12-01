@@ -19,6 +19,7 @@ public final class BridgeConfig {
     public static final String HEALTH_PATH = "/health";
     public static final String RPC_PATH = "/rpc";
     public static final String MCP_PATH = "/mcp";
+    public static final String ICON_CACHE_PATH = "/iconscache";
 
     private final String bindAddress;
     private final int port;
