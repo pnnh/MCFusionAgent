@@ -1,0 +1,89 @@
+.cursor/mcp.json
+  s_81dae882010238::t_f8d14c1a33e293 1-10
+examples/vssshop/.gitignore
+  h_6465a203f88bd5 1
+.gitignore
+  s_81dae882010238::t_3ec44f9751d889 50-56
+examples/vssshop/TASKS.md
+  s_81dae882010238::t_d4c7faa9fe1009 1-9
+docs/README.md
+  s_81dae882010238::t_5843882e7cf6a6 13-14
+examples/vssshop/scripts/shop_nbt.py
+  s_81dae882010238::t_06decd006834f0 1-8,10-13,17,19-91,98-109,111-112,116,119-131,133-142,184-192,194-208,210-216,218-250,253,259-265,268-270,279,281,299-305,307-326
+  s_81dae882010238::t_0c60129dcf635d 9,14-16,18,92-93,95-96,110,113-115,117-118,132,143-183,193,209,217,254,256-257,271-278,280,283-290,292-294,296-298,306
+  s_81dae882010238::t_46339babb30468 94,97
+  s_81dae882010238::t_35595ab3a1087b 251-252,255,258,266-267,282,291,295
+examples/vssshop/requirements.txt
+  s_81dae882010238::t_0ca459ccbed53c 1-2
+examples/vssshop/scripts/filters.py
+  s_81dae882010238::t_e01135f7e272dd 1-12,16,31-35,39-57
+  s_81dae882010238::t_8238dca38d7fd8 13-15,17-30,36-38
+examples/vssshop/scripts/test_filters.py
+  s_81dae882010238::t_1c50fade636c6e 1-46
+examples/vssshop/scripts/export_shop.py
+  s_81dae882010238::t_274f71f3935658 133,135
+  s_81dae882010238::t_3acf5fca4135bf 106,108-110,118-120,128,132,144,152,156,166,175,179-184,195-196
+  s_81dae882010238::t_27e5c074c02c50 140-142
+  s_81dae882010238::t_d597f6d8985958 241-257
+  s_81dae882010238::t_c17056bbf69081 296-298
+  s_81dae882010238::t_9cc7e3abd0f692 302-303,329,340
+  s_81dae882010238::t_8b512b268ee88c 357-362,365-370
+  s_81dae882010238::t_dbb9e97ee82134 1-8,10,12-18,25-27,77,79-105,107,111-117,129-131,134,136-139,143,145-148,151,154-155,157-165,167-174,176-178,198-201,203-240,258-261,273-274,282-295,299-301,304-308,342-348,374-378
+  s_81dae882010238::t_15253f1be52e05 9,11,19-24,28-76,78,121-127,149-150,153,185-194,197,202,275-281,309-328,330-339,341,349-356,363-364,371-373
+  s_81dae882010238::t_b042aa49c8c1bf 262-272
+build.gradle
+  s_81dae882010238::t_0b7265249e0198 117,124
+  s_81dae882010238::t_90472fff7c20c8 113-116,118-123,125
+examples/vssshop/config/default_pricing.toml
+  s_81dae882010238::t_4714aaa9a00465 1-44,63,92-103,133
+  s_81dae882010238::t_c1c81cdefe8b81 45-62,64-91,104-132,134-187
+examples/vssshop/README.md
+  s_81dae882010238::t_593a0f326a496e 28-48,52-53
+  s_81dae882010238::t_72094f9fa2d870 79
+  s_81dae882010238::t_3e9c56d019a22c 78,80-81
+  s_81dae882010238::t_781f55e959f7c5 1-27,54-71,73,85-86,89-102
+  s_81dae882010238::t_f0139d323ea731 87
+  s_81dae882010238::t_9cdc9a87cc7339 88
+  s_81dae882010238::t_baa41ee4092537 49-51
+  s_81dae882010238::t_bf12f6a9182d64 72,74-77,82-84
+examples/vssshop/scripts/pricing.py
+  s_81dae882010238::t_6de59b4a00c30f 1-134
+examples/vssshop/DESIGN.md
+  s_81dae882010238::t_b6000a3fd549d1 1-17,19,27-31,33-39
+  s_81dae882010238::t_cde807bc00c958 40-66,68
+  s_81dae882010238::t_4ec99f66fa4661 67,69-73
+  s_81dae882010238::t_0b19f99836b55b 18,20-26,32
+.gitattributes
+  s_81dae882010238::t_71b6b26ee25010 11-13
+examples/vssshop/scripts/test_shop_nbt.py
+  s_81dae882010238::t_9c8494297ae5ea 2-6,16-18,21-23,26-27,29-38,74-77
+  s_81dae882010238::t_8935776fd6ccfd 1,7-15,19-20,24-25,28,39-73
+examples/vssshop/scripts/fusion_client.py
+  s_81dae882010238::t_7f1eea91573554 13-36,56-61,65-67,74-116,119
+  s_81dae882010238::t_6f2ac03437e2ec 1-12,37-55,62-64,68-73,117-118,120-144
+examples/vssshop/scripts/test_pricing.py
+  s_81dae882010238::t_37e0eaa4e7c252 1-50
+examples/vssshop/data/new.shop
+  s_81dae882010238::t_5fe5929c987f41 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91f0389af1cfd1d921bb1f0b95a55d9bb2abac59",
+  "prompts": {},
+  "humans": {
+    "h_6465a203f88bd5": {
+      "author": "larry <xspanni@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_81dae882010238": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "da684e9f-be0d-4310-8ec7-85e3e743c0ed",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
