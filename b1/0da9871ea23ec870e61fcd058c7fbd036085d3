@@ -1,0 +1,89 @@
+src/main/java/pnnh/mcfusionagent/bridge/BridgeConfig.java
+  s_81dae882010238::t_f304f4a67779e3 22
+src/main/java/pnnh/mcfusionagent/bridge/BridgeLifecycle.java
+  s_81dae882010238::t_40ff1d201f9ad4 258-259
+  s_81dae882010238::t_6d29942d9174c9 148
+  s_81dae882010238::t_38f99c5001d0f6 79-80
+  s_81dae882010238::t_713e8e0a90e0bb 14
+  s_81dae882010238::t_7a2f897aaddf30 207
+src/main/java/pnnh/mcfusionagent/bridge/BridgeSettings.java
+  s_81dae882010238::t_352d3d2d703a79 5-6,16-28,37-38,48-49
+specs/005-item-icon-cache/spec.md
+  s_81dae882010238::t_64675a6a7f28fd 1-31
+src/main/java/pnnh/mcfusionagent/bridge/HttpApiServer.java
+  s_81dae882010238::t_0be1f038e286ff 140-189,195-208
+  s_81dae882010238::t_4cb561fd9b370b 72
+  s_81dae882010238::t_b8b459880e9a9b 7,9,22-23,25
+  s_81dae882010238::t_c5760cf4ee03bc 209
+.specify/feature.json
+  s_81dae882010238::t_bb6db8707f2681 1
+docs/http-mcp-guide.md
+  s_81dae882010238::t_de5709e2fbfc7c 26-29,35-36,49-53,59,61
+src/main/java/pnnh/mcfusionagent/query/ItemDtos.java
+  s_81dae882010238::t_1891bbd269691a 5,17-19,27-31,34-38,51
+docs/error-codes.md
+  s_81dae882010238::t_6d5a27771e9f66 14-16,22-23,27,33-34,36-37
+specs/005-item-icon-cache/tasks.md
+  s_81dae882010238::t_6055c1eff1a9d4 1-2
+  s_81dae882010238::t_318d0cd44c1bf6 3-10
+docs/plan/mcp-fusion-agent.md
+  s_81dae882010238::t_916e5a5fddc447 3
+src/main/java/pnnh/mcfusionagent/rpc/CapabilitiesHandler.java
+  s_81dae882010238::t_96ee20583dda38 31-58,74,96-99,110-112
+  s_81dae882010238::t_1cf39573eab890 9
+src/main/java/pnnh/mcfusionagent/client/ItemIconRenderer.java
+  s_81dae882010238::t_af6d0cdf3e40ef 1-84
+src/main/java/pnnh/mcfusionagent/config/BridgeModConfig.java
+  s_81dae882010238::t_678984c57daf7b 120,124-140,142-152,156-160,167-168
+  s_81dae882010238::t_719be943a04ce3 8
+  s_81dae882010238::t_c39d8ee8342b97 53-56,64-68,75-78
+specs/005-item-icon-cache/contracts/icon-api.md
+  s_81dae882010238::t_0cadb7e5238651 1-30
+src/main/java/pnnh/mcfusionagent/icon/IconPaths.java
+  s_81dae882010238::t_310b53a7999636 1-4,6-8,10-12,16-20,22,25-60,62-63,65-66,68-70,73-74,76-79,81,84-85
+  s_81dae882010238::t_a5d1a270f9cbdf 5,9,13-15,21,23-24,61,64,67,71-72,75,80,82-83
+src/main/java/pnnh/mcfusionagent/icon/IconCacheSettings.java
+  s_81dae882010238::t_df6097f050cd78 1-26
+src/main/java/pnnh/mcfusionagent/icon/IconService.java
+  s_81dae882010238::t_682016c578723d 1-53,66-85,87-167,169,177-183
+  s_81dae882010238::t_0bad1edace693f 168,170-176
+  s_81dae882010238::t_9a35ad855b67cd 62
+  s_81dae882010238::t_5c87e33e981ca8 54-61,63-65
+  s_81dae882010238::t_2e46dc6eb11287 86
+docs/README.md
+  s_81dae882010238::t_8c5c5c96680d20 8
+src/main/java/pnnh/mcfusionagent/icon/IconLruCache.java
+  s_81dae882010238::t_027ca561a0062a 1-133
+src/test/java/pnnh/mcfusionagent/icon/IconPathsTest.java
+  s_81dae882010238::t_d94318732746f3 1-29
+specs/003-jei-items-recipes/contracts/items-recipes-api.md
+  s_81dae882010238::t_7748bd30fda68e 6-7,11-13
+  s_81dae882010238::t_8e6c7fcf4a7f45 14
+specs/005-item-icon-cache/plan.md
+  s_81dae882010238::t_efe01eab35283c 1-40
+src/test/java/pnnh/mcfusionagent/rpc/CapabilitiesHandlerTest.java
+  s_81dae882010238::t_9f2311a1a431e1 53
+src/test/java/pnnh/mcfusionagent/icon/IconLruCacheTest.java
+  s_81dae882010238::t_345b881c9670a6 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b10da9871ea23ec870e61fcd058c7fbd036085d3",
+  "prompts": {},
+  "humans": {
+    "h_6465a203f88bd5": {
+      "author": "larry <xspanni@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_81dae882010238": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "da684e9f-be0d-4310-8ec7-85e3e743c0ed",
+        "model": "default"
+      },
+      "human_author": "larry <xspanni@gmail.com>"
+    }
+  }
+}
