@@ -58,12 +58,15 @@ Header：`Authorization: Bearer <token>`；`/mcp` 与 `/iconscache` 另支持 `?
 |--------|------|
 | `fusion.capabilities` | 能力矩阵（含 `tools.icons`） |
 | `fusion.cost.status` / `fusion.cost.get` | CA 成本（需 CA） |
-| `fusion.items.list` / `fusion.items.get` | JEI 物品（需客户端 JEI；可含 `iconUrl`） |
-| `fusion.recipes.listForResult` / `fusion.recipes.get` | 产出配方（需 JEI） |
+| `fusion.items.list` / `fusion.items.get` | 原生物品注册表（客户端 25610 与专用服 25611；可含 `iconUrl`） |
+| `fusion.recipes.listForResult` / `fusion.recipes.get` | 原生产出配方（`RecipeManager`；不要求 JEI） |
+| `fusion.jei.status` / `fusion.jei.recipes.listForResult` | 可选 JEI 增强（仅客户端 Runtime 就绪） |
+
+未进世界或配方尚未同步时，配方查询返回 `RECIPES_NOT_READY`，而不是空列表。
 
 ### MCP 工具名
 
-`fusion_get_status`、`fusion_cost_status`、`fusion_get_cost`、`fusion_list_items`、`fusion_get_item`、`fusion_list_recipes_for`、`fusion_get_recipe`。
+`fusion_get_status`、`fusion_cost_status`、`fusion_get_cost`、`fusion_list_items`、`fusion_get_item`、`fusion_list_recipes_for`、`fusion_get_recipe`、`fusion_jei_status`、`fusion_jei_list_recipes_for`。
 
 ## 最小示例
 
@@ -82,6 +85,8 @@ curl -sS -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   "$BASE/mcp"
 ```
 
+`/mcp` 使用 HTTP chunked 响应。若 MCP 客户端报 chunk 解析错误，检查杀毒软件 Web Shield 是否改写了本机 `/mcp`；可将 `127.0.0.1` 加入排除后重试。
+
 ## 绑定失败
 
 端口占用或权限不足时：**游戏照常启动**，`latest.log` 有 ERROR，进游戏后聊天区有一条提醒。请改 toml 端口或释放占用。
@@ -93,4 +98,4 @@ curl -sS -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
 ## 相关
 
 - 错误码：[error-codes.md](./error-codes.md)
-- 功能 quickstart：`specs/001` / `002` / `003`
+- 功能 quickstart：`specs/001` / `002` / `006` / `007` / `008`

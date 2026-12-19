@@ -7,6 +7,8 @@ import pnnh.mcfusionagent.compat.ModPresence;
 import pnnh.mcfusionagent.compat.complexity.ComplexityAccess;
 import pnnh.mcfusionagent.compat.jei.JeiFacade;
 import pnnh.mcfusionagent.icon.IconService;
+import pnnh.mcfusionagent.query.NativeItemQueries;
+import pnnh.mcfusionagent.query.NativeRecipeQueries;
 
 /**
  * Builds the {@code fusion.capabilities} / {@code fusion_get_status} payload.
@@ -40,7 +42,9 @@ public final class CapabilitiesHandler {
                 caReady,
                 mcpfabricPresent,
                 false,
-                ErrorCodes.JEI_UNAVAILABLE);
+                false,
+                false,
+                ErrorCodes.CLIENT_RENDER_UNAVAILABLE);
     }
 
     public static JsonObject build(
@@ -56,6 +60,38 @@ public final class CapabilitiesHandler {
             boolean mcpfabricPresent,
             boolean iconsAvailable,
             String iconsError) {
+        return build(
+                modId,
+                modVersion,
+                side,
+                listening,
+                config,
+                jeiPresent,
+                jeiReady,
+                caPresent,
+                caReady,
+                mcpfabricPresent,
+                true,
+                true,
+                iconsAvailable,
+                iconsError);
+    }
+
+    public static JsonObject build(
+            String modId,
+            String modVersion,
+            String side,
+            boolean listening,
+            BridgeConfig config,
+            boolean jeiPresent,
+            boolean jeiReady,
+            boolean caPresent,
+            boolean caReady,
+            boolean mcpfabricPresent,
+            boolean itemsReady,
+            boolean recipesReady,
+            boolean iconsAvailable,
+            String iconsError) {
         JsonObject bridge = new JsonObject();
         bridge.addProperty("listening", listening);
         bridge.addProperty("port", config.port());
@@ -68,8 +104,9 @@ public final class CapabilitiesHandler {
 
         JsonObject tools = new JsonObject();
         tools.add("status", tool(true, null));
-        tools.add("items", jeiTool(jeiPresent, jeiReady));
-        tools.add("recipes", jeiTool(jeiPresent, jeiReady));
+        tools.add("items", itemsReady ? tool(true, null) : tool(false, ErrorCodes.GAME_NOT_READY));
+        tools.add("recipes", recipesReady ? tool(true, null) : tool(false, ErrorCodes.RECIPES_NOT_READY));
+        tools.add("jei", jeiTool(jeiPresent, jeiReady));
         tools.add("cost", costTool(caPresent, caReady));
         tools.add("icons", iconsAvailable ? tool(true, null) : tool(false, iconsError));
 
@@ -89,14 +126,34 @@ public final class CapabilitiesHandler {
             String side,
             boolean listening,
             BridgeConfig config) {
-        boolean jeiPresent = ModPresence.jei();
-        boolean jeiReady = JeiFacade.isRuntimeReady();
-        boolean caPresent = ModPresence.complexityAnalyzer();
-        boolean caReady = caPresent && ComplexityAccess.isReady();
-        boolean iconsAvailable = IconService.isAvailable();
-        String iconsError = !IconService.settings().enabled()
-                ? ErrorCodes.NOT_IMPLEMENTED
-                : ErrorCodes.JEI_UNAVAILABLE;
+        boolean jeiPresent = false;
+        boolean jeiReady = false;
+        boolean caPresent = false;
+        boolean caReady = false;
+        boolean itemsReady = false;
+        boolean recipesReady = false;
+        boolean iconsAvailable = false;
+        boolean mcpfabricPresent = false;
+        try {
+            jeiPresent = ModPresence.jei();
+            jeiReady = JeiFacade.isRuntimeReady();
+            caPresent = ModPresence.complexityAnalyzer();
+            caReady = caPresent && ComplexityAccess.isReady();
+            itemsReady = pnnh.mcfusionagent.query.GameRuntime.available() && NativeItemQueries.isReady();
+            recipesReady = pnnh.mcfusionagent.query.GameRuntime.available() && NativeRecipeQueries.isReady();
+            iconsAvailable = IconService.isAvailable();
+            mcpfabricPresent = ModPresence.mcpfabric();
+        } catch (Throwable ignored) {
+            // Unit tests / early bootstrap: report not-ready rather than failing the probe.
+        }
+        String iconsError = ErrorCodes.CLIENT_RENDER_UNAVAILABLE;
+        try {
+            if (!IconService.settings().enabled()) {
+                iconsError = ErrorCodes.NOT_IMPLEMENTED;
+            }
+        } catch (Throwable ignored) {
+            iconsError = ErrorCodes.NOT_IMPLEMENTED;
+        }
         return build(
                 modId,
                 modVersion,
@@ -107,7 +164,9 @@ public final class CapabilitiesHandler {
                 jeiReady,
                 caPresent,
                 caReady,
-                ModPresence.mcpfabric(),
+                mcpfabricPresent,
+                itemsReady,
+                recipesReady,
                 iconsAvailable,
                 iconsError);
     }

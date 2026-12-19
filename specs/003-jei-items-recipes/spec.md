@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-30
 
-**Status**: Implemented
+**Status**: Implemented（默认物品/配方数据源已由 006/007 改为原生；JEI 增强见 008）
 
 **Input**: User description: "依据 docs/plan 的 P3：经 HTTP/MCP 暴露 JEI 物品分页列表、单物品详情（含 tags）、物品作为产出的配方列表/详情。无 JEI/无 Runtime 返回错误码。不做原料反查、流体、GUI 坐标。依赖 001 桥接。"
 

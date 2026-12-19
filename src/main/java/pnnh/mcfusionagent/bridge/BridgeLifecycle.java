@@ -15,6 +15,7 @@ import pnnh.mcfusionagent.icon.IconService;
 import pnnh.mcfusionagent.rpc.CapabilitiesHandler;
 import pnnh.mcfusionagent.rpc.CostHandlers;
 import pnnh.mcfusionagent.rpc.ItemHandlers;
+import pnnh.mcfusionagent.rpc.JeiEnhanceHandlers;
 import pnnh.mcfusionagent.rpc.RecipeHandlers;
 import pnnh.mcfusionagent.rpc.RpcRouter;
 
@@ -276,6 +277,8 @@ public final class BridgeLifecycle {
         ROUTER.register(ItemHandlers.METHOD_GET, ItemHandlers::handleGet);
         ROUTER.register(RecipeHandlers.METHOD_LIST, RecipeHandlers::handleList);
         ROUTER.register(RecipeHandlers.METHOD_GET, RecipeHandlers::handleGet);
+        ROUTER.register(JeiEnhanceHandlers.METHOD_STATUS, JeiEnhanceHandlers::handleStatus);
+        ROUTER.register(JeiEnhanceHandlers.METHOD_LIST, JeiEnhanceHandlers::handleList);
         handlersRegistered = true;
     }
 

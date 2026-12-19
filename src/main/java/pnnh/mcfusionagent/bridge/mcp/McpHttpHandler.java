@@ -18,6 +18,7 @@ import pnnh.mcfusionagent.rpc.CapabilitiesHandler;
 import pnnh.mcfusionagent.rpc.CostHandlers;
 import pnnh.mcfusionagent.rpc.ErrorCodes;
 import pnnh.mcfusionagent.rpc.ItemHandlers;
+import pnnh.mcfusionagent.rpc.JeiEnhanceHandlers;
 import pnnh.mcfusionagent.rpc.RecipeHandlers;
 import pnnh.mcfusionagent.rpc.RpcException;
 import pnnh.mcfusionagent.rpc.RpcRequest;
@@ -55,8 +56,9 @@ public final class McpHttpHandler {
         String queryToken = queryParam(exchange.getRequestURI(), "token");
         if (!AuthFilter.isAuthorizedHeaderOrQuery(
                 exchange.getRequestHeaders().getFirst("Authorization"), queryToken, token)) {
+            HttpApiServer.drain(exchange);
             JsonObject err = errorResponse(null, -32001, ErrorCodes.UNAUTHORIZED);
-            HttpApiServer.writeJson(exchange, 401, err.toString());
+            HttpApiServer.writeMcpJson(exchange, 401, err.toString());
             return;
         }
 
@@ -64,7 +66,7 @@ public final class McpHttpHandler {
         try (InputStreamReader reader = new InputStreamReader(exchange.getRequestBody(), StandardCharsets.UTF_8)) {
             root = JsonParser.parseReader(reader);
         } catch (Exception e) {
-            HttpApiServer.writeJson(exchange, 400, errorResponse(null, -32700, "parse error").toString());
+            HttpApiServer.writeMcpJson(exchange, 400, errorResponse(null, -32700, "parse error").toString());
             return;
         }
 
@@ -78,12 +80,12 @@ public final class McpHttpHandler {
                     }
                 }
             }
-            HttpApiServer.writeJson(exchange, 200, out.toString());
+            HttpApiServer.writeMcpJson(exchange, 200, out.toString());
             return;
         }
 
         if (!root.isJsonObject()) {
-            HttpApiServer.writeJson(exchange, 400, errorResponse(null, -32600, "invalid request").toString());
+            HttpApiServer.writeMcpJson(exchange, 400, errorResponse(null, -32600, "invalid request").toString());
             return;
         }
 
@@ -93,7 +95,7 @@ public final class McpHttpHandler {
             exchange.close();
             return;
         }
-        HttpApiServer.writeJson(exchange, 200, resp.toString());
+        HttpApiServer.writeMcpJson(exchange, 200, resp.toString());
     }
 
     private JsonObject dispatchOne(JsonObject request) {
@@ -132,10 +134,12 @@ public final class McpHttpHandler {
         tools.add(tool(CapabilitiesHandler.MCP_TOOL, "Capability / status report (same as fusion.capabilities)", emptyObjectSchema()));
         tools.add(tool(CostHandlers.MCP_STATUS, "Complexity Analyzer readiness status", emptyObjectSchema()));
         tools.add(tool(CostHandlers.MCP_GET, "Item complexity score + tier", itemSchema(true)));
-        tools.add(tool(ItemHandlers.MCP_LIST, "Paginated JEI item list", listSchema()));
-        tools.add(tool(ItemHandlers.MCP_GET, "JEI item detail with tags", itemSchema(true)));
-        tools.add(tool(RecipeHandlers.MCP_LIST, "JEI recipes producing an item", itemSchema(true)));
-        tools.add(tool(RecipeHandlers.MCP_GET, "JEI recipe detail", recipeGetSchema()));
+        tools.add(tool(ItemHandlers.MCP_LIST, "Paginated native item list", listSchema()));
+        tools.add(tool(ItemHandlers.MCP_GET, "Native item detail with tags", itemSchema(true)));
+        tools.add(tool(RecipeHandlers.MCP_LIST, "Native recipes producing an item", itemSchema(true)));
+        tools.add(tool(RecipeHandlers.MCP_GET, "Native recipe detail", recipeGetSchema()));
+        tools.add(tool(JeiEnhanceHandlers.MCP_STATUS, "Optional JEI enhancement readiness", emptyObjectSchema()));
+        tools.add(tool(JeiEnhanceHandlers.MCP_LIST, "Optional JEI recipes producing an item", itemSchema(true)));
         JsonObject result = new JsonObject();
         result.add("tools", tools);
         return result;
@@ -159,6 +163,8 @@ public final class McpHttpHandler {
                 case ItemHandlers.MCP_GET -> ItemHandlers.handleGet(new RpcRequest(ItemHandlers.METHOD_GET, arguments, id));
                 case RecipeHandlers.MCP_LIST -> RecipeHandlers.handleList(new RpcRequest(RecipeHandlers.METHOD_LIST, arguments, id));
                 case RecipeHandlers.MCP_GET -> RecipeHandlers.handleGet(new RpcRequest(RecipeHandlers.METHOD_GET, arguments, id));
+                case JeiEnhanceHandlers.MCP_STATUS -> JeiEnhanceHandlers.handleStatus(new RpcRequest(JeiEnhanceHandlers.METHOD_STATUS, arguments, id));
+                case JeiEnhanceHandlers.MCP_LIST -> JeiEnhanceHandlers.handleList(new RpcRequest(JeiEnhanceHandlers.METHOD_LIST, arguments, id));
                 default -> throw new RpcException(ErrorCodes.METHOD_NOT_FOUND, "unknown tool: " + name);
             };
             JsonObject obj = payload.isJsonObject() ? payload.getAsJsonObject() : new JsonObject();

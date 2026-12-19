@@ -2,10 +2,10 @@ package pnnh.mcfusionagent.rpc;
 
 import com.google.gson.JsonElement;
 
-import pnnh.mcfusionagent.compat.jei.JeiFacade;
+import pnnh.mcfusionagent.query.NativeRecipeQueries;
 
 /**
- * RPC/MCP entry for JEI output recipes. No JEI API types — safe when JEI is absent.
+ * RPC/MCP entry for native output-recipe queries.
  */
 public final class RecipeHandlers {
     public static final String METHOD_LIST = "fusion.recipes.listForResult";
@@ -16,10 +16,10 @@ public final class RecipeHandlers {
     private RecipeHandlers() {}
 
     public static JsonElement handleList(RpcRequest request) {
-        return JeiFacade.listRecipesForResult(request);
+        return NativeRecipeQueries.listForResult(request.params());
     }
 
     public static JsonElement handleGet(RpcRequest request) {
-        return JeiFacade.getRecipe(request);
+        return NativeRecipeQueries.get(request.params());
     }
 }

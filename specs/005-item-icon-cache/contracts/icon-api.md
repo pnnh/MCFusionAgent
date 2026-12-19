@@ -27,4 +27,4 @@ When icons disabled or no base URL: omit `iconUrl` or set null（实现选择：
 }
 ```
 
-Dedicated server: `"available": false, "error": "JEI_UNAVAILABLE"`（图标需客户端；复用该码表示非 client 渲染环境）。
+Dedicated server: `"available": false, "error": "CLIENT_RENDER_UNAVAILABLE"`（图标需客户端 GL）。

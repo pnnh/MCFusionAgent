@@ -4,7 +4,7 @@
 
 | 文档 | 用途 |
 |------|------|
-| [mcp-fusion-agent.md](./mcp-fusion-agent.md) | **主计划（v0.4）**：模组内 Java HTTP + MCP；分端端口；MCPFabric/JEI/CA 可选；无强制 Node |
+| [mcp-fusion-agent.md](./mcp-fusion-agent.md) | **主计划（v0.5）**：模组内 Java HTTP + MCP；分端端口；原生物品/配方；JEI/CA 可选；无强制 Node |
 
 ## 交付进度
 

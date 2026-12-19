@@ -34,7 +34,7 @@ public final class ItemIconRenderer {
         }
         Minecraft mc = Minecraft.getInstance();
         if (mc == null) {
-            throw new RpcException(ErrorCodes.JEI_NOT_READY, "Minecraft client not available");
+            throw new RpcException(ErrorCodes.GAME_NOT_READY, "Minecraft client not available");
         }
         int size = Math.min(256, Math.max(16, sizePx));
         TextureTarget target = new TextureTarget(size, size, true, Minecraft.ON_OSX);

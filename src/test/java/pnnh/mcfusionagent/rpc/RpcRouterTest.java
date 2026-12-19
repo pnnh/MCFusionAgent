@@ -24,7 +24,11 @@ class RpcRouterTest {
                 false,
                 false,
                 false,
-                false));
+                false,
+                true,
+                false,
+                false,
+                ErrorCodes.CLIENT_RENDER_UNAVAILABLE));
 
         RpcRequest request = new RpcRequest(CapabilitiesHandler.METHOD, new JsonObject(), new JsonPrimitive(1));
         JsonObject response = router.dispatch(request);

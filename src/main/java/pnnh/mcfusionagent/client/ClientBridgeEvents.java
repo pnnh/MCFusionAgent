@@ -5,9 +5,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 
 import pnnh.mcfusionagent.MCFusionAgent;
 import pnnh.mcfusionagent.bridge.BridgeLifecycle;
+import pnnh.mcfusionagent.query.RecipeIndex;
 
 /**
  * Shows a one-shot chat notice when the local client finishes logging in after a bridge bind failure.
@@ -22,5 +24,15 @@ public final class ClientBridgeEvents {
         if (notice != null && event.getPlayer() != null) {
             event.getPlayer().displayClientMessage(Component.literal(notice), false);
         }
+    }
+
+    @SubscribeEvent
+    public static void onRecipesUpdated(RecipesUpdatedEvent event) {
+        RecipeIndex.invalidate();
+    }
+
+    @SubscribeEvent
+    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        RecipeIndex.invalidate();
     }
 }

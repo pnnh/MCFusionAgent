@@ -2,10 +2,10 @@ package pnnh.mcfusionagent.rpc;
 
 import com.google.gson.JsonElement;
 
-import pnnh.mcfusionagent.compat.jei.JeiFacade;
+import pnnh.mcfusionagent.query.NativeItemQueries;
 
 /**
- * RPC/MCP entry for JEI items. No JEI API types — safe when JEI is absent.
+ * RPC/MCP entry for native registry item queries.
  */
 public final class ItemHandlers {
     public static final String METHOD_LIST = "fusion.items.list";
@@ -16,10 +16,10 @@ public final class ItemHandlers {
     private ItemHandlers() {}
 
     public static JsonElement handleList(RpcRequest request) {
-        return JeiFacade.listItems(request);
+        return NativeItemQueries.list(request.params());
     }
 
     public static JsonElement handleGet(RpcRequest request) {
-        return JeiFacade.getItem(request);
+        return NativeItemQueries.get(request.params());
     }
 }

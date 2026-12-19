@@ -1,6 +1,6 @@
-# MCFusionAgent — 可行性与架构计划（v0.4）
+# MCFusionAgent — 可行性与架构计划（v0.5）
 
-> 状态：**P0–P4 完成**；**005 物品图标懒缓存**进行中/已交付（`specs/005-item-icon-cache`）。用户文档见 [`docs/README.md`](../README.md)。
+> 状态：**P0–P4 与 005–008 已交付**。默认物品/配方查询走原生注册表与 RecipeManager；JEI 为可选客户端增强。用户文档见 [`docs/README.md`](../README.md)。
 >
 > 参考项目：`../MCFloatingBackpack`（NeoForge 1.21.1 / MDG）
 > 目标环境：Minecraft **1.21.1** + NeoForge **`21.1.251+`**
@@ -17,14 +17,14 @@
 | 1 | 模组 id / 许可：`mcfusionagent` + AGPL-3.0-or-later |
 | 2 | **与 MCPFabric 完全独立**：零 Java 依赖、不 fork、不 JiJ、不挂其 `router()`；可共存，但各自独立安装 |
 | 3 | **对外接口**：模组内 Java **直接监听独立端口**，同时提供 **普通 HTTP API** 与 **MCP**（同进程）；**不要求**伴生 Node MCP server |
-| 4 | 专用服务端无 JEI：JEI 相关调用直接返回错误码（不做 CA 配方降级） |
+| 4 | 物品/产出配方默认走原生注册表与 RecipeManager；专用服务端不要求 JEI。显式 JEI 增强在无 Runtime 时返回错误码 |
 | 5 | JEI 第一期配方：**仅「物品作为产出」** |
 | 6 | 成本第一期：仅 **score + tier** |
 | 7 | MCPFabric：仅文档提及可共存；**非**本模组依赖、**非**安装前提 |
 | 8 | 第一期含物品 **分类**：以 item **tags** 为主，辅以 mod / creative tabs |
 | 9 | 默认端口：**客户端 `25610`**、**专用服务端 `25611`**（toml 可改）；单人同 JVM 只听客户端端口；发现文件**默认关闭**（可选侧分路径） |
 | 10 | **`tags` 仅在 `get` 返回**；`list` 不含全量 tags（可保留 `tag=` 过滤） |
-| 11 | JEI / Complexity Analyzer 均为 **optional**；未安装时对应能力不可用，调用返回 **错误码** |
+| 11 | JEI / Complexity Analyzer 均为 **optional**。未装 CA 时成本不可用。未装 JEI 时原生查询仍可用，仅 JEI 增强返回错误码 |
 | 12 | 伴生 Node MCP server：**不做第一期交付物**（若日后客户端仅支持 stdio，再按需加薄适配层） |
 
 ---

@@ -14,11 +14,15 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 
 import pnnh.mcfusionagent.bridge.BridgeLifecycle;
 import pnnh.mcfusionagent.config.BridgeModConfig;
+import pnnh.mcfusionagent.query.GameRuntime;
+import pnnh.mcfusionagent.query.RecipeIndex;
 
 /**
  * MCFusionAgent entry: starts the in-process HTTP/MCP bridge.
@@ -38,7 +42,9 @@ public class MCFusionAgent {
         BridgeLifecycle.configure(MOD_ID, version, MCFusionAgent::currentSide);
 
         NeoForge.EVENT_BUS.addListener(this::onServerStarting);
+        NeoForge.EVENT_BUS.addListener(this::onServerStarted);
         NeoForge.EVENT_BUS.addListener(this::onServerStopping);
+        NeoForge.EVENT_BUS.addListener(this::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedIn);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
@@ -50,6 +56,7 @@ public class MCFusionAgent {
 
     private void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            GameRuntime.markClient();
             LOGGER.info("MCFusionAgent: starting HTTP bridge (client setup)");
             BridgeLifecycle.start();
         });
@@ -60,11 +67,23 @@ public class MCFusionAgent {
         if (FMLEnvironment.dist != Dist.DEDICATED_SERVER) {
             return;
         }
+        GameRuntime.markServer();
         LOGGER.info("MCFusionAgent: starting HTTP bridge (dedicated server)");
         BridgeLifecycle.start();
     }
 
+    private void onServerStarted(ServerStartedEvent event) {
+        GameRuntime.markServer();
+        RecipeIndex.invalidate();
+    }
+
+    private void onDatapackSync(OnDatapackSyncEvent event) {
+        RecipeIndex.invalidate();
+    }
+
     private void onServerStopping(ServerStoppingEvent event) {
+        RecipeIndex.invalidate();
+        GameRuntime.clearServer();
         if (FMLEnvironment.dist == Dist.DEDICATED_SERVER) {
             LOGGER.info("MCFusionAgent: stopping HTTP bridge (dedicated server stopping)");
             BridgeLifecycle.stop();

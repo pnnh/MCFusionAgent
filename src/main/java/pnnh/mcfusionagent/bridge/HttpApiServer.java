@@ -113,6 +113,7 @@ public final class HttpApiServer {
             return;
         }
         if (!AuthFilter.isAuthorized(exchange.getRequestHeaders().getFirst("Authorization"), token)) {
+            drain(exchange);
             writeJson(exchange, 401, RpcResponse.error(null, ErrorCodes.UNAUTHORIZED,
                     "invalid or missing bearer token").toString());
             return;
@@ -176,7 +177,8 @@ public final class HttpApiServer {
             int status = switch (e.code()) {
                 case ErrorCodes.UNAUTHORIZED -> 401;
                 case ErrorCodes.ITEM_NOT_FOUND -> 404;
-                case ErrorCodes.JEI_UNAVAILABLE, ErrorCodes.JEI_NOT_READY, ErrorCodes.NOT_IMPLEMENTED -> 503;
+                case ErrorCodes.JEI_UNAVAILABLE, ErrorCodes.JEI_NOT_READY, ErrorCodes.NOT_IMPLEMENTED,
+                        ErrorCodes.CLIENT_RENDER_UNAVAILABLE, ErrorCodes.GAME_NOT_READY, ErrorCodes.RECIPES_NOT_READY -> 503;
                 default -> 500;
             };
             writeJson(exchange, status, RpcResponse.error(null, e.code(), e.getMessage()).toString());
@@ -207,10 +209,31 @@ public final class HttpApiServer {
         return null;
     }
 
+    public static void drain(HttpExchange exchange) {
+        try (var in = exchange.getRequestBody()) {
+            in.readAllBytes();
+        } catch (IOException ignored) {
+            // Best-effort drain so keep-alive connections stay framed.
+        }
+    }
+
     public static void writeJson(HttpExchange exchange, int status, String json) throws IOException {
+        writeJson(exchange, status, json, false);
+    }
+
+    /**
+     * MCP JSON uses chunked framing. Some Windows Web Shields rewrite {@code Content-Length}
+     * on {@code /mcp} into unframed {@code Transfer-Encoding: chunked}.
+     */
+    public static void writeMcpJson(HttpExchange exchange, int status, String json) throws IOException {
+        writeJson(exchange, status, json, true);
+    }
+
+    private static void writeJson(HttpExchange exchange, int status, String json, boolean chunked)
+            throws IOException {
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
-        exchange.sendResponseHeaders(status, bytes.length);
+        exchange.sendResponseHeaders(status, chunked ? 0 : bytes.length);
         try (OutputStream os = exchange.getResponseBody()) {
             os.write(bytes);
         }

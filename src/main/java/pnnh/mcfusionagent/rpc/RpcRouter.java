@@ -34,6 +34,9 @@ public final class RpcRouter {
         } catch (Exception e) {
             return RpcResponse.error(request.id(), ErrorCodes.INTERNAL,
                     e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage());
+        } catch (Throwable t) {
+            return RpcResponse.error(request.id(), ErrorCodes.INTERNAL,
+                    t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage());
         }
     }
 

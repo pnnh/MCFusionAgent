@@ -10,8 +10,8 @@ displayName="${mod_name}"
 displayTest="MATCH_VERSION"
 description='''
 Expose Minecraft item / recipe / complexity queries over plain HTTP and MCP
-from inside the game. JEI and Complexity Analyzer are optional; without them
-the corresponding APIs return error codes.
+from inside the game. Item and recipe queries use native registries.
+JEI is an optional client enhancement; Complexity Analyzer is optional for cost.
 '''
 
 [[dependencies.${mod_id}]]
@@ -28,7 +28,7 @@ the corresponding APIs return error codes.
     ordering="NONE"
     side="BOTH"
 
-# Optional: item list / output recipes / tags. Without JEI those calls return error codes.
+# Optional: client JEI enhancement. Native item/recipe queries do not require JEI.
 [[dependencies.${mod_id}]]
     modId="jei"
     type="optional"

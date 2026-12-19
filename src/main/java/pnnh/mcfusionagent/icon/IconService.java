@@ -12,8 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-import pnnh.mcfusionagent.compat.jei.JeiAccess;
-import pnnh.mcfusionagent.compat.jei.JeiFacade;
+import pnnh.mcfusionagent.query.GameThreads;
 import pnnh.mcfusionagent.rpc.ErrorCodes;
 import pnnh.mcfusionagent.rpc.RpcException;
 
@@ -85,7 +84,7 @@ public final class IconService {
         }
         if (!isClientDist()) {
             throw new RpcException(
-                    ErrorCodes.JEI_UNAVAILABLE,
+                    ErrorCodes.CLIENT_RENDER_UNAVAILABLE,
                     "item icons require the Minecraft client (OpenGL); use the client bridge port");
         }
         IconPaths.parseItemId(itemId)
@@ -101,9 +100,8 @@ public final class IconService {
             LOGGER.warn("icon cache read failed for {}: {}", itemId, e.toString());
         }
 
-        ItemStack stack = resolveStack(itemId);
         int size = settings().sizePx();
-        byte[] png = JeiAccess.onClient(() -> renderPngReflect(stack, size));
+        byte[] png = GameThreads.call(() -> renderPngReflect(resolveStack(itemId), size));
         try {
             cache().put(itemId, png);
         } catch (IOException e) {
@@ -130,17 +128,6 @@ public final class IconService {
     }
 
     private static ItemStack resolveStack(String itemId) {
-        if (JeiFacade.isRuntimeReady()) {
-            try {
-                ItemStack fromJei = JeiAccess.call(runtime ->
-                        pnnh.mcfusionagent.compat.jei.JeiItemQueries.findInJei(runtime, itemId));
-                if (!fromJei.isEmpty()) {
-                    return fromJei;
-                }
-            } catch (RpcException ignored) {
-                // fall through to registry
-            }
-        }
         ResourceLocation loc = ResourceLocation.parse(itemId);
         Item item = BuiltInRegistries.ITEM.getOptional(loc)
                 .orElseThrow(() -> new RpcException(ErrorCodes.ITEM_NOT_FOUND, "unknown item id: " + itemId));

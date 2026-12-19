@@ -51,7 +51,10 @@ class BridgeLifecycleBindTest {
 
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
         HttpResponse<String> health = client.send(
-                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/health")).GET().build(),
+                HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/health"))
+                        .timeout(Duration.ofSeconds(5))
+                        .GET()
+                        .build(),
                 HttpResponse.BodyHandlers.ofString());
         assertEquals(200, health.statusCode());
         assertTrue(health.body().contains("\"ok\":true") || health.body().contains("\"ok\": true"));
@@ -59,6 +62,7 @@ class BridgeLifecycleBindTest {
         String token = BridgeLifecycle.token();
         HttpResponse<String> rpc = client.send(
                 HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/rpc"))
+                        .timeout(Duration.ofSeconds(5))
                         .header("Authorization", "Bearer " + token)
                         .header("Content-Type", "application/json")
                         .POST(HttpRequest.BodyPublishers.ofString(
@@ -80,6 +84,7 @@ class BridgeLifecycleBindTest {
 
         HttpResponse<String> mcp = client.send(
                 HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + "/mcp"))
+                        .timeout(Duration.ofSeconds(5))
                         .header("Authorization", "Bearer " + token)
                         .header("Content-Type", "application/json")
                         .POST(HttpRequest.BodyPublishers.ofString(
@@ -88,6 +93,8 @@ class BridgeLifecycleBindTest {
                 HttpResponse.BodyHandlers.ofString());
         assertEquals(200, mcp.statusCode());
         assertTrue(mcp.body().contains("fusion_get_status"));
+        assertTrue(mcp.body().contains("fusion_list_items"));
+        assertTrue(mcp.body().contains("fusion_jei_status"));
 
         BridgeLifecycle.stop();
         assertEquals(BridgeLifecycle.State.STOPPED, BridgeLifecycle.state());

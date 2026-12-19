@@ -15,7 +15,7 @@
 - **FR-003**: 缓存未命中时在**客户端主线程**用物品渲染器生成 PNG 并写入磁盘缓存；命中则直接读盘。
 - **FR-004**: 不预热全量图标；仅在 GET 时生成。
 - **FR-005**: LRU 限制：默认最多 **2000** 张且总大小约 **128 MiB**（toml 可配）。
-- **FR-006**: `fusion.capabilities.tools.icons`：客户端桥可用时 `available=true`；专用服 `available=false` + `JEI_UNAVAILABLE` 或专用码说明（图标需客户端 GL）。
+- **FR-006**: `fusion.capabilities.tools.icons`：客户端桥可用时 `available=true`；专用服 `available=false` + `CLIENT_RENDER_UNAVAILABLE`（图标需客户端 GL；006 起不再借用 `JEI_UNAVAILABLE`）。
 - **FR-007**: 一期按 registry id（忽略 NBT 变体）；路径禁止 `..` 穿越。
 - **FR-008**: 绑定失败 / 图标关闭时不阻塞游戏；禁用时 list/get 可不返回 `iconUrl` 或返回但 GET 503。
 
