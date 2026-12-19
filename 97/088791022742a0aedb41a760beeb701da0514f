@@ -1,0 +1,188 @@
+src/main/java/pnnh/mcfusionagent/rpc/ItemHandlers.java
+  s_cbfecb44071fb5::t_c66c30402f5686 5,8,19,23
+specs/007-native-recipe-queries/plan.md
+  s_cbfecb44071fb5::t_7a8bc62bd8866b 1-31
+src/main/java/pnnh/mcfusionagent/rpc/JeiEnhanceHandlers.java
+  s_cbfecb44071fb5::t_52cbace5d96451 1-41
+src/main/java/pnnh/mcfusionagent/bridge/HttpApiServer.java
+  s_cbfecb44071fb5::t_1a67ef174b960e 221-233,236
+  s_cbfecb44071fb5::t_157aa837c2c01e 116
+  s_cbfecb44071fb5::t_e30738f923f45d 212
+  s_cbfecb44071fb5::t_13c1afa42a4e80 180-181
+  s_cbfecb44071fb5::t_c454afbb01f326 213-219
+specs/007-native-recipe-queries/checklists/requirements.md
+  s_cbfecb44071fb5::t_21118a88426727 1-34
+src/main/templates/META-INF/neoforge.mods.toml
+  s_cbfecb44071fb5::t_1f7406d520516b 13-14
+  s_cbfecb44071fb5::t_25b5b8c9ef2ee8 31
+src/main/java/pnnh/mcfusionagent/query/NativeItemQueries.java
+  s_cbfecb44071fb5::t_8d32f932469384 1-126
+src/main/java/pnnh/mcfusionagent/client/ItemIconRenderer.java
+  s_cbfecb44071fb5::t_106ebdc3aa7dbe 37
+src/main/java/pnnh/mcfusionagent/rpc/RpcRouter.java
+  s_cbfecb44071fb5::t_ddc6a1d51fff1a 37-39
+specs/006-native-item-queries/spec.md
+  s_cbfecb44071fb5::t_9d0a9d15c55421 7
+  s_cbfecb44071fb5::t_b63b1f4aaa0fea 1-6,8-106
+src/main/java/pnnh/mcfusionagent/query/RecipeIndex.java
+  s_cbfecb44071fb5::t_e3d50c0678bb11 1-99
+specs/005-item-icon-cache/contracts/icon-api.md
+  s_cbfecb44071fb5::t_695bcc3e2385e1 30
+specs/006-native-item-queries/research.md
+  s_cbfecb44071fb5::t_fc9dcbc0c50b59 1-26
+src/main/java/pnnh/mcfusionagent/rpc/ErrorCodes.java
+  s_cbfecb44071fb5::t_a2de4b0a44f1eb 11-13
+src/main/java/pnnh/mcfusionagent/bridge/mcp/McpHttpHandler.java
+  s_cbfecb44071fb5::t_9d1621e5b71834 59
+  s_cbfecb44071fb5::t_0db9b0303a7b5e 137-142
+  s_cbfecb44071fb5::t_f5f59142b91e6d 166-167
+  s_cbfecb44071fb5::t_6beb1ec114f73e 61,69,83,88,98
+  s_cbfecb44071fb5::t_c1a64994709d4b 21
+src/main/java/pnnh/mcfusionagent/query/GameRuntime.java
+  s_cbfecb44071fb5::t_7888ee228a622b 1-35
+docs/plan/README.md
+  s_cbfecb44071fb5::t_957583d0a6e879 7
+specs/008-jei-optional-enhance/contracts/jei-enhance-api.md
+  s_cbfecb44071fb5::t_28081460585ee9 1-11
+src/main/java/pnnh/mcfusionagent/query/NativeRecipeQueries.java
+  s_cbfecb44071fb5::t_de0495cc958cef 1-30,34-151
+  s_cbfecb44071fb5::t_42257ffb2d2a59 31-33
+docs/version.md
+  s_cbfecb44071fb5::t_078b5af147d71b 11,17,19-22,35
+specs/008-jei-optional-enhance/quickstart.md
+  s_cbfecb44071fb5::t_67ccd9449022e2 1-5
+specs/006-native-item-queries/checklists/requirements.md
+  s_cbfecb44071fb5::t_9205ce69af07ab 1-35
+specs/007-native-recipe-queries/tasks.md
+  s_cbfecb44071fb5::t_69dfd6b2d3f7a1 1-6,8-10,13-15,19-21,24-26,29-31,34-37
+  s_cbfecb44071fb5::t_6712b0536c50f6 7,11-12,16-18,22-23,27-28,32-33
+README.md
+  s_cbfecb44071fb5::t_1a047d288c3022 3,15
+specs/008-jei-optional-enhance/checklists/requirements.md
+  s_cbfecb44071fb5::t_1b1a1f5ea75e8c 1-34
+src/main/java/pnnh/mcfusionagent/rpc/CapabilitiesHandler.java
+  s_cbfecb44071fb5::t_3b0a17adab1ceb 142-143
+  s_cbfecb44071fb5::t_1eb07add9e0193 10-11,45-47,63-94,107-109
+  s_cbfecb44071fb5::t_94afe63461fcd0 129-141,144-156,167-169
+specs/006-native-item-queries/tasks.md
+  s_cbfecb44071fb5::t_d913a87335e78c 9,13-15,22-24,31-33,40-42,46-47
+  s_cbfecb44071fb5::t_91f973ed569982 1-8,10-12,16-21,25-30,34-39,43-45,48-57
+specs/008-jei-optional-enhance/spec.md
+  s_cbfecb44071fb5::t_fe3030484e2ad5 1-6,8-71
+  s_cbfecb44071fb5::t_80a764820d1553 7
+specs/007-native-recipe-queries/spec.md
+  s_cbfecb44071fb5::t_da09b5989e0023 1-6,8-94
+  s_cbfecb44071fb5::t_11a708bdc8cb14 7
+src/main/java/pnnh/mcfusionagent/MCFusionAgent.java
+  s_cbfecb44071fb5::t_1ab743fcb7673d 76
+  s_cbfecb44071fb5::t_eb9d2e4da0648a 59
+  s_cbfecb44071fb5::t_784587c64bac88 45,47
+  s_cbfecb44071fb5::t_86ec48a6f1bad8 17-18,25
+  s_cbfecb44071fb5::t_cf58a4cdb57071 24
+  s_cbfecb44071fb5::t_f9b22a02c7c0c9 70
+  s_cbfecb44071fb5::t_ba62183b509ddd 86
+  s_cbfecb44071fb5::t_5e0a52c909ec46 75,77-83,85
+specs/007-native-recipe-queries/research.md
+  s_cbfecb44071fb5::t_746a1153e5edb4 1-26
+src/main/java/pnnh/mcfusionagent/bridge/BridgeLifecycle.java
+  s_cbfecb44071fb5::t_0499007ff3ade7 18
+  s_cbfecb44071fb5::t_986c4d54e53656 280-281
+src/main/java/pnnh/mcfusionagent/icon/IconService.java
+  s_cbfecb44071fb5::t_4f665bc947528c 15
+  s_cbfecb44071fb5::t_06ac0cbc65d23e 87
+  s_cbfecb44071fb5::t_07a2321e726104 104
+specs/006-native-item-queries/data-model.md
+  s_cbfecb44071fb5::t_02d2613aab0e3d 1-25
+docs/mcpfabric-coexistence.md
+  s_cbfecb44071fb5::t_178cfedd15b336 33-35
+  s_cbfecb44071fb5::t_88f45215de9bca 23-25
+  s_cbfecb44071fb5::t_d89ae86cc469d8 6
+.specify/feature.json
+  s_cbfecb44071fb5::t_b7c3cc12f46904 1,3
+  s_cbfecb44071fb5::t_0e49ad304939c9 2
+docs/error-codes.md
+  s_cbfecb44071fb5::t_e8b47554bc9f26 14-19,30-31,41
+docs/plan/mcp-fusion-agent.md
+  s_cbfecb44071fb5::t_0c10bbfe554649 20
+  s_cbfecb44071fb5::t_350f8bf47659fd 3
+  s_cbfecb44071fb5::t_2b99875eeaf916 1
+  s_cbfecb44071fb5::t_5700dbd2814ca6 27
+specs/006-native-item-queries/contracts/items-api.md
+  s_cbfecb44071fb5::t_f50924cc85aa32 1-25
+specs/007-native-recipe-queries/quickstart.md
+  s_cbfecb44071fb5::t_6be978d34d442d 1-15
+specs/007-native-recipe-queries/contracts/recipes-api.md
+  s_cbfecb44071fb5::t_6a02d3dd0b260e 1-19
+specs/007-native-recipe-queries/data-model.md
+  s_cbfecb44071fb5::t_aeaa6d9aaed954 1-15
+src/test/java/pnnh/mcfusionagent/rpc/CapabilitiesHandlerTest.java
+  s_cbfecb44071fb5::t_be670b3a755fa7 15,18-20,25-26,29-32,36,40-46,49,56,60-61,64
+specs/008-jei-optional-enhance/tasks.md
+  s_cbfecb44071fb5::t_75b6a77cdec07f 1-4,6-8,10-12,14-16,20-22,25-27
+  s_cbfecb44071fb5::t_15dcb739db3c8d 5,9,13,17-19,23-24,28-29
+src/main/java/pnnh/mcfusionagent/query/GameThreads.java
+  s_cbfecb44071fb5::t_80944cf41044b3 1-37,45,49-57,61-77,81-88,93-99,103-110,115-160
+  s_cbfecb44071fb5::t_18be524b407185 41-42,47-48
+  s_cbfecb44071fb5::t_65a23605ba1e44 58-60
+  s_cbfecb44071fb5::t_0eadc05ffc5aca 100-102
+  s_cbfecb44071fb5::t_805ee2505f7b76 78-80
+  s_cbfecb44071fb5::t_38f61b774293bc 111-114
+  s_cbfecb44071fb5::t_199b789c879440 89-92
+  s_cbfecb44071fb5::t_c6c76434204827 38-40,43-44,46
+specs/008-jei-optional-enhance/research.md
+  s_cbfecb44071fb5::t_c1f09e6c94d02a 1-11
+src/main/java/pnnh/mcfusionagent/rpc/RecipeHandlers.java
+  s_cbfecb44071fb5::t_7142f10a398260 5,8,19,23
+specs/008-jei-optional-enhance/plan.md
+  s_cbfecb44071fb5::t_d5b33ce889de84 1-28
+src/main/java/pnnh/mcfusionagent/client/ClientBridgeEvents.java
+  s_cbfecb44071fb5::t_284a47ba7494cb 28-37
+  s_cbfecb44071fb5::t_52f19583e2c7c7 8,12
+src/test/java/pnnh/mcfusionagent/rpc/RpcRouterTest.java
+  s_cbfecb44071fb5::t_69de86753a8a8e 27-31
+src/test/java/pnnh/mcfusionagent/bridge/BridgeLifecycleBindTest.java
+  s_cbfecb44071fb5::t_5325f90eae2fe1 65
+  s_cbfecb44071fb5::t_d7d83279c504ae 87,96-97
+  s_cbfecb44071fb5::t_ee15c55235e68d 54-57
+.specify/memory/constitution.md
+  s_cbfecb44071fb5::t_30ce1913d36b3b 3-5,7,16,20,24,28,32,44,57
+src/main/java/pnnh/mcfusionagent/client/ClientGameThread.java
+  s_cbfecb44071fb5::t_a3d6f3810f97c7 1-26,32-62,74-78,86-99
+  s_cbfecb44071fb5::t_9946376e815bfc 27-31
+  s_cbfecb44071fb5::t_05092543514d7d 63-73,79-85
+specs/005-item-icon-cache/spec.md
+  s_cbfecb44071fb5::t_bcab8c810c1140 18
+specs/006-native-item-queries/plan.md
+  s_cbfecb44071fb5::t_746ce1054839f3 1-44
+specs/006-native-item-queries/quickstart.md
+  s_cbfecb44071fb5::t_9ec06a282adb93 1-40
+docs/http-mcp-guide.md
+  s_cbfecb44071fb5::t_15a968b5e136bf 61-65,69
+  s_cbfecb44071fb5::t_4d75d95b394ca2 88-89
+  s_cbfecb44071fb5::t_3a1eac4a3fede3 101
+specs/003-jei-items-recipes/spec.md
+  s_cbfecb44071fb5::t_b49a6911f83747 7
+specs/008-jei-optional-enhance/data-model.md
+  s_cbfecb44071fb5::t_433cb0115f8bbb 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "97088791022742a0aedb41a760beeb701da0514f",
+  "prompts": {},
+  "humans": {
+    "h_d02c471fbc535d": {
+      "author": "pnnh <linyangz@outlook.com>"
+    }
+  },
+  "sessions": {
+    "s_cbfecb44071fb5": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "06eab672-8189-4487-a2f7-697a8b496c9d",
+        "model": "default"
+      },
+      "human_author": "pnnh <linyangz@outlook.com>"
+    }
+  }
+}
